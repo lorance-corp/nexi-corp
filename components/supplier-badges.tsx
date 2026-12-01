@@ -2,7 +2,7 @@ const suppliers = [
   {
     name: "Science Exchange",
     label: "NEXI Biotech is a verified supplier on Science Exchange",
-    href: "https://www.scienceexchange.com",
+    href: "https://app.scienceexchange.com/s/account/001PK00000vob8RYAQ/nexi-biotech-inc",
     src: "/badges/science-exchange-verified-supplier.png",
     width: 273,
     height: 240,
@@ -10,7 +10,7 @@ const suppliers = [
   {
     name: "Scientist.com",
     label: "NEXI Biotech is a registered supplier on Scientist.com",
-    href: "https://www.scientist.com",
+    href: "https://app.scientist.com/domain_switcher?redirect=/providers/nexi-biotech-inc",
     src: "/badges/scientist-com-registered-supplier.png",
     width: 364,
     height: 240,
