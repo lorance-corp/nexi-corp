@@ -2,6 +2,7 @@ import Link from "next/link"
 import { NexiLogo } from "@/components/nexi-logo"
 import { site } from "@/lib/site"
 import { ecosystem } from "@/lib/portfolio"
+import { SupplierBadges } from "@/components/supplier-badges"
 
 export function SiteFooter() {
   return (
@@ -66,6 +67,10 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+      </div>
+      <div className="mx-auto mt-10 max-w-6xl px-5">
+        <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Order through</span>
+        <SupplierBadges size="sm" className="mt-4" />
       </div>
       <div className="mx-auto mt-10 max-w-6xl px-5">
         <p className="border-t border-border pt-6 text-xs text-muted-foreground">

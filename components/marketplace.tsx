@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { BadgeCheck, Landmark, Store } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { SupplierBadges } from "@/components/supplier-badges"
 
 export function Marketplace() {
   return (
@@ -12,16 +13,17 @@ export function Marketplace() {
       />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Now launching</p>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Now live</p>
           <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-balance md:text-5xl">
-            The marketplace is opening.
+            The marketplace is open.
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">
             NEXI Corp is the marketplace for comprehensive services across these domains, so that a single
-            engagement reaches every capability in the network. Our storefronts on scientist.com and
-            scienceexchange.com are coming online; ask us about them. For the best savings engage us directly,
+            engagement reaches every capability in the network. NEXI Biotech is a verified supplier
+            on Science Exchange and a registered supplier on Scientist.com. For the best savings engage us directly,
             because direct work skips the platform fee and routes straight to the team that will run it.
           </p>
+          <SupplierBadges className="mt-8" />
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -29,8 +31,8 @@ export function Marketplace() {
             <Store className="h-6 w-6 text-primary" strokeWidth={1.5} aria-hidden />
             <h3 className="mt-4 font-display text-lg font-semibold text-foreground">Procurement storefronts</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
-              Storefronts on scientist.com and scienceexchange.com are being stood up for teams that buy through
-              managed platforms. Ask us for status and listings.
+              Teams that buy through managed procurement platforms can order from NEXI Biotech on Science
+              Exchange and Scientist.com.
             </p>
           </div>
           <div className="rounded-2xl border border-primary/40 bg-card p-7 ring-glow">
