@@ -47,7 +47,8 @@ export function Marketplace() {
             <Landmark className="h-6 w-6 text-primary" strokeWidth={1.5} aria-hidden />
             <h3 className="mt-4 font-display text-lg font-semibold text-foreground">Government-ready</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
-              We are registered on SAM.gov. Reach out for our current capability statement.
+              Lorance Enterprise Corp. is registered on SAM.gov as a small business (UEI XUAMJY1J7HZ3, CAGE 09E81)
+              under NAICS 541714, 541715, 334516 and 339112. Reach out for our current capability statement.
             </p>
           </div>
         </div>
