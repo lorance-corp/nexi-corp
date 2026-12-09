@@ -37,7 +37,7 @@ export default function Page() {
         alt="A dense lattice of engineered neural connections lit across a silicon die"
         align="left"
         eyebrow="Applications"
-        title="The same circuit answers eight different questions."
+        title="The same circuit answers nine different questions."
       >
         <p>
           A human neural circuit that can be built to specification and measured under load behaves as a

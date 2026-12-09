@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
 const facts = [
-  { k: "8 domains", v: "One living substrate" },
+  { k: "9 domains", v: "One living substrate" },
   { k: "Single-unit", v: "Functional resolution" },
   { k: "Human iPSC", v: "Patient-derived lines" },
   { k: "NEXI Biotech", v: "The flagship platform company", href: "https://www.nexibiotech.com" },

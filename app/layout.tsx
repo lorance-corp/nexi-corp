@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    'NEXI Corp turns the function of human brain circuits into a measured model, the foundation of a new category of neurotechnology across eight deeptech domains.',
+    'NEXI Corp turns the function of human brain circuits into a measured model, the foundation of a new category of neurotechnology across nine deeptech domains.',
   openGraph: {
     type: 'website',
     url: 'https://www.nexi-corp.com',
     siteName: 'NEXI Corp',
     title: 'NEXI Corp · Deep Neuro TechBio',
     description:
-      'The nexus of mind and machine: a measured model of how the brain computes, across eight deeptech domains.',
+      'The nexus of mind and machine: a measured model of how the brain computes, across nine deeptech domains.',
     images: [
       {
         url: '/images/hero-wide-gen.png',
