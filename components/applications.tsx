@@ -128,7 +128,7 @@ const applications: Application[] = [
     id: "defense",
     title: "Defense",
     icon: ShieldCheck,
-    tagline: "Human test systems for countermeasures and operator protection",
+    tagline: "Human test systems for countermeasures that protect the warfighter",
     image: "/images/defense-gen.png",
     summary:
       "We sit upstream of the point of injury as the human test system on which medical countermeasures and diagnostics are developed and selected before they are fielded, with no procedures performed on personnel. An exposure is applied to living human circuits, its effect on function is followed over days to weeks, and a countermeasure is tested in the same tissue.",
@@ -149,9 +149,13 @@ const applications: Application[] = [
         label: "Radiological and nuclear response",
         text: "Dose response in human neural circuits is measured against a reference panel of radioprotective candidates.",
       },
+      {
+        label: "Hearing loss",
+        text: "Hearing loss from noise and blast is addressed with the same approach, in which a candidate that protects the warfighter's auditory pathway is tested on human neural tissue before it is fielded.",
+      },
     ],
     programs: ["BARDA", "Defense Health Agency", "Army research programs", "AFWERX", "SOFWERX"],
-    points: ["Threat characterization", "Countermeasure screening", "Operator protection"],
+    points: ["Threat characterization", "Countermeasure screening", "Warfighter protection"],
   },
   {
     id: "dual-use",
