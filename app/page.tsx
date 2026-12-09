@@ -13,6 +13,7 @@ const applicationChips = [
   "Brain-Computer Interfaces",
   "Biocomputing",
   "Digital Avatars",
+  "Space",
   "Defense",
   "Dual-Use",
 ]
@@ -33,8 +34,8 @@ export default function Page() {
       <Hero />
 
       <FullBleed
-        image="/images/biocomputer-gen.png"
-        alt="A dense lattice of engineered neural connections lit across a silicon die"
+        image="/images/hero-circuits-gen.png"
+        alt="Living neurons extending their processes across a grid of microelectrodes"
         align="left"
         eyebrow="Applications"
         title="The same circuit answers nine different questions."

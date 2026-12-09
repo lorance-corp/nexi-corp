@@ -59,10 +59,10 @@ export function Hero() {
           <div className="animate-rise [animation-delay:120ms]">
             <div className="relative overflow-hidden rounded-2xl border border-border ring-glow">
               <Image
-                src="/images/hero-wide-gen.png"
-                alt="A glassy human brain wired into a silicon processor by fine neural interconnects"
-                width={1024}
-                height={1024}
+                src="/images/hero-brain-chip.jpg"
+                alt="A translucent human brain rising from a processor on a circuit board, joined to it by fine interconnects"
+                width={1920}
+                height={1200}
                 priority
                 sizes="(min-width: 1024px) 46vw, 100vw"
                 className="h-full w-full object-cover"
