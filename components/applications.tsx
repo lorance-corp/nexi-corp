@@ -24,8 +24,8 @@ const applications: Application[] = [
     tagline: "Extending the healthy lifespan of the brain",
     image: "/images/longevity.png",
     summary:
-      "We treat cognitive aging as an engineering problem, mapping how neural tissue degrades and intervening to preserve function, so that a candidate is tested on human-relevant substrates from the very first experiment.",
-    points: ["Neural aging models", "Cellular renewal assays", "Cognitive resilience"],
+      "We treat cognitive aging as an engineering problem, mapping how neural tissue degrades and intervening to preserve and restore function, so that a regenerative medicine candidate is tested on human-relevant substrates from the very first experiment.",
+    points: ["Neural aging models", "Regenerative medicine", "Cognitive resilience"],
   },
   {
     id: "personalized-medicine",
@@ -34,8 +34,8 @@ const applications: Application[] = [
     tagline: "Therapies matched to the individual mind",
     image: "/images/personalized-medicine.png",
     summary:
-      "Patient-derived neural cultures become a personal testbed, screening treatments against an individual's own biology to predict response before a single dose reaches a patient.",
-    points: ["Patient-derived cultures", "Response prediction", "Targeted therapeutics"],
+      "Patient-derived neural cultures become a personal testbed, screening treatments against an individual's own biology to predict response before a single dose reaches a patient, including in pain and depression.",
+    points: ["Patient-derived cultures", "Response prediction", "Pain and depression"],
   },
   {
     id: "precision-neurology",
@@ -44,8 +44,8 @@ const applications: Application[] = [
     tagline: "Resolving disease at the level of the circuit",
     image: "/images/precision-neurology.png",
     summary:
-      "By observing neural circuits with granular precision we localize dysfunction to specific pathways, which turns a broad diagnosis into a targeted and measurable intervention.",
-    points: ["Circuit-level mapping", "Biomarker discovery", "Targeted modulation"],
+      "By observing neural circuits with granular precision we localize dysfunction to specific pathways, and informatics links those functional signatures to the people they came from, which identifies a pharmacogenomics paradigm for targeting a therapy to the patients it suits.",
+    points: ["Circuit-level mapping", "Informatics", "Pharmacogenomics"],
   },
   {
     id: "brain-computer-interfacing",
@@ -71,30 +71,30 @@ const applications: Application[] = [
         text: "Every living circuit is physically unique, which makes it a biological physically unclonable function and a source of keys for post-quantum-secure encryption.",
       },
       {
-        label: "Resilience to EMP and RF",
-        text: "A biological substrate carries no semiconductor for induced energy to couple into, which suits contested and forward-deployed environments.",
+        label: "Energy-resilient grid infrastructure",
+        text: "Compute at biological energy scale relieves the power and cooling-water load that hyperscale silicon places on the grid, and a biological substrate carries no semiconductor for EMP or RF energy to couple into.",
+      },
+      {
+        label: "Novel algorithm development",
+        text: "Architected circuits that learn a task, consolidate the skill, and adapt serve as the substrate on which new learning algorithms are developed.",
       },
       {
         label: "Edge and orbital compute",
         text: "Low-power processing runs on glucose, amino acids, and salts, with no rare earth elements and a supply chain that can be sourced domestically.",
       },
-      {
-        label: "Chemical and biological sensing",
-        text: "Human-derived substrates support olfactory-class detection of chemical and biological agents.",
-      },
     ],
     programs: ["DARPA O-Circuit"],
-    points: ["Architected circuits", "Adaptive in vitro learning", "Ultra-low-power inference"],
+    points: ["Post-quantum security", "Grid resilience", "Algorithm development"],
   },
   {
     id: "digital-avatars",
     title: "Digital Avatars",
     icon: ScanFace,
-    tagline: "Persistent digital representations of the mind",
+    tagline: "Digital twins of the human mind",
     image: "/images/digital-avatar-gen.png",
     summary:
-      "High-fidelity neural models that capture individual cognition and behavior, held as persistent and interactive digital representations of the mind.",
-    points: ["Cognitive twins", "Behavioral modeling", "Persistent neural state"],
+      "Digital twins of the human mind, built from measured circuit function, that help us understand how environment and exposures, drugs, and genes act on the human nervous system.",
+    points: ["Environment and exposures", "Drug response", "Gene effects"],
   },
   {
     id: "space",
