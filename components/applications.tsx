@@ -131,7 +131,7 @@ const applications: Application[] = [
     tagline: "Human test systems for countermeasures and operator protection",
     image: "/images/defense-gen.png",
     summary:
-      "We sit upstream of the point of injury as the human test system on which treatments and diagnostics are developed and selected before they are fielded, with no procedures performed on personnel. An exposure is applied to living human circuits, its effect on function is followed over days to weeks, and a countermeasure is tested in the same tissue.",
+      "We sit upstream of the point of injury as the human test system on which medical countermeasures and diagnostics are developed and selected before they are fielded, with no procedures performed on personnel. An exposure is applied to living human circuits, its effect on function is followed over days to weeks, and a countermeasure is tested in the same tissue.",
     details: [
       {
         label: "Anomalous Health Incidents",
@@ -150,7 +150,7 @@ const applications: Application[] = [
         text: "Dose response in human neural circuits is measured against a reference panel of radioprotective candidates.",
       },
     ],
-    programs: ["Defense Health Agency", "Army research programs", "AFWERX", "SOFWERX"],
+    programs: ["BARDA", "Defense Health Agency", "Army research programs", "AFWERX", "SOFWERX"],
     points: ["Threat characterization", "Countermeasure screening", "Operator protection"],
   },
   {
@@ -179,6 +179,7 @@ const applications: Application[] = [
         text: "Drug effectiveness years from resupply pairs with the effect of field medications on an injured brain.",
       },
     ],
+    programs: ["DARPA"],
     points: ["Commercial translation", "Sovereign capability", "Controlled deployment"],
   },
 ]
