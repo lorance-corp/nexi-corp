@@ -7,13 +7,13 @@ import { capabilities } from "@/lib/capabilities"
 import { ecosystem } from "@/lib/portfolio"
 
 const applicationChips = [
-  "Longevity",
-  "Personalized Medicine",
   "Precision Neurology",
-  "Brain-Computer Interfaces",
-  "Biocomputing",
+  "Personalized Medicine",
+  "Longevity",
   "Digital Avatars",
+  "Brain-Computer Interfaces",
   "Space",
+  "Biocomputing",
   "Defense",
   "Dual-Use",
 ]

@@ -35,6 +35,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-deep: var(--deep);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -71,6 +72,7 @@
   --input: oklch(0.72 0.08 217 / 22%);
   --ring: oklch(0.82 0.1 217);
   --glow: oklch(0.86 0.11 217);
+  --deep: oklch(0.76 0.14 335);
   --signal: oklch(0.8 0.11 45);
   --chart-1: oklch(0.82 0.1 217);
   --chart-2: oklch(0.7 0.12 220);
@@ -111,6 +113,11 @@
   }
   .text-glow {
     text-shadow: 0 0 24px oklch(0.86 0.11 217 / 45%);
+  }
+  .ring-glow-deep {
+    box-shadow:
+      0 0 0 1px oklch(0.76 0.14 335 / 25%),
+      0 0 40px -8px oklch(0.8 0.15 335 / 35%);
   }
   .ring-glow {
     box-shadow:

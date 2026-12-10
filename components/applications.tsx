@@ -9,7 +9,9 @@ type Application = {
   title: string
   icon: typeof Activity
   tagline: string
+  group: "therapeutic" | "deeptech"
   image?: string
+  imagePosition?: string
   summary: string
   details?: { label: string; text: string }[]
   programs?: string[]
@@ -18,27 +20,8 @@ type Application = {
 
 const applications: Application[] = [
   {
-    id: "longevity",
-    title: "Longevity",
-    icon: Activity,
-    tagline: "Extending the healthy lifespan of the brain",
-    image: "/images/longevity.png",
-    summary:
-      "We treat cognitive aging as an engineering problem, mapping how neural tissue degrades and intervening to preserve and restore function, so that a regenerative medicine candidate is tested on human-relevant substrates from the very first experiment.",
-    points: ["Neural aging models", "Regenerative medicine", "Cognitive resilience"],
-  },
-  {
-    id: "personalized-medicine",
-    title: "Personalized Medicine",
-    icon: Dna,
-    tagline: "Therapies matched to the individual mind",
-    image: "/images/personalized-medicine.png",
-    summary:
-      "Patient-derived neural cultures become a personal testbed, screening treatments against an individual's own biology to predict response before a single dose reaches a patient, including in pain and depression.",
-    points: ["Patient-derived cultures", "Response prediction", "Pain and depression"],
-  },
-  {
     id: "precision-neurology",
+    group: "therapeutic",
     title: "Precision Neurology",
     icon: Brain,
     tagline: "Resolving disease at the level of the circuit",
@@ -48,46 +31,31 @@ const applications: Application[] = [
     points: ["Circuit-level mapping", "Informatics", "Pharmacogenomics"],
   },
   {
-    id: "brain-computer-interfacing",
-    title: "Brain-Computer Interfacing",
-    icon: Cpu,
-    tagline: "The sandbox for the granular function of the human brain",
-    image: "/images/bci-gen.png",
+    id: "personalized-medicine",
+    group: "therapeutic",
+    title: "Personalized Medicine",
+    icon: Dna,
+    tagline: "Therapies matched to the individual mind",
+    image: "/images/personalized-medicine.png",
+    imagePosition: "50% 16%",
     summary:
-      "We create the sandbox that unveils the granular function of the human brain, the substrate that unlocks the mysteries of cognition and the complexities of personality, where high-bandwidth interfaces translate neural activity into signal and signal back into the brain.",
-    points: ["High-bandwidth interfaces", "Neural decoding", "Cognition & personality"],
+      "Patient-derived neural cultures become a personal testbed, screening treatments against an individual's own biology to predict response before a single dose reaches a patient, including in pain and depression.",
+    points: ["Patient-derived cultures", "Response prediction", "Pain and depression"],
   },
   {
-    id: "biocomputers",
-    title: "Biocomputers",
-    icon: CircuitBoard,
-    tagline: "Wetware compute at biological efficiency",
-    image: "/images/biocomputer-gen.png",
+    id: "longevity",
+    group: "therapeutic",
+    title: "Longevity",
+    icon: Activity,
+    tagline: "Extending the healthy lifespan of the brain",
+    image: "/images/longevity.png",
     summary:
-      "Living human neural circuits interfaced directly with silicon give compute that learns a task, consolidates the skill, and adapts. The circuits are engineered to a defined and reproducible architecture with whole-network observability, and on published estimates they operate on the order of tens of watts against megawatts for equivalent silicon workloads.",
-    details: [
-      {
-        label: "Post-quantum encryption",
-        text: "Every living circuit is physically unique, which makes it a biological physically unclonable function and a source of keys for post-quantum-secure encryption.",
-      },
-      {
-        label: "Energy-resilient grid infrastructure",
-        text: "Compute at biological energy scale relieves the power and cooling-water load that hyperscale silicon places on the grid, and a biological substrate carries no semiconductor for EMP or RF energy to couple into.",
-      },
-      {
-        label: "Novel algorithm development",
-        text: "Architected circuits that learn a task, consolidate the skill, and adapt serve as the substrate on which new learning algorithms are developed.",
-      },
-      {
-        label: "Edge and orbital compute",
-        text: "Low-power processing runs on glucose, amino acids, and salts, with no rare earth elements and a supply chain that can be sourced domestically.",
-      },
-    ],
-    programs: ["DARPA O-Circuit"],
-    points: ["Post-quantum security", "Grid resilience", "Algorithm development"],
+      "We treat cognitive aging as an engineering problem, mapping how neural tissue degrades and intervening to preserve and restore function, so that a regenerative medicine candidate is tested on human-relevant substrates from the very first experiment.",
+    points: ["Neural aging models", "Regenerative medicine", "Cognitive resilience"],
   },
   {
     id: "digital-avatars",
+    group: "therapeutic",
     title: "Digital Avatars",
     icon: ScanFace,
     tagline: "Digital twins of the human mind",
@@ -97,7 +65,19 @@ const applications: Application[] = [
     points: ["Environment and exposures", "Drug response", "Gene effects"],
   },
   {
+    id: "brain-computer-interfacing",
+    group: "therapeutic",
+    title: "Brain-Computer Interfacing",
+    icon: Cpu,
+    tagline: "The sandbox for the granular function of the human brain",
+    image: "/images/bci-gen.png",
+    summary:
+      "We create the sandbox that unveils the granular function of the human brain, the substrate that unlocks the mysteries of cognition and the complexities of personality, where high-bandwidth interfaces translate neural activity into signal and signal back into the brain.",
+    points: ["High-bandwidth interfaces", "Neural decoding", "Cognition & personality"],
+  },
+  {
     id: "space",
+    group: "deeptech",
     title: "Space",
     icon: Rocket,
     tagline: "Human circuit function in the deep-space environment",
@@ -126,7 +106,38 @@ const applications: Application[] = [
     points: ["Countermeasure screening", "In-flight recording", "Downlinked data"],
   },
   {
+    id: "biocomputers",
+    group: "deeptech",
+    title: "Biocomputers",
+    icon: CircuitBoard,
+    tagline: "Wetware compute at biological efficiency",
+    image: "/images/biocomputer-gen.png",
+    summary:
+      "Living human neural circuits interfaced directly with silicon give compute that learns a task, consolidates the skill, and adapts. The circuits are engineered to a defined and reproducible architecture with whole-network observability, and on published estimates they operate on the order of tens of watts against megawatts for equivalent silicon workloads.",
+    details: [
+      {
+        label: "Post-quantum encryption",
+        text: "Every living circuit is physically unique, which makes it a biological physically unclonable function and a source of keys for post-quantum-secure encryption.",
+      },
+      {
+        label: "Energy-resilient grid infrastructure",
+        text: "Compute at biological energy scale relieves the power and cooling-water load that hyperscale silicon places on the grid, and a biological substrate carries no semiconductor for EMP or RF energy to couple into.",
+      },
+      {
+        label: "Novel algorithm development",
+        text: "Architected circuits that learn a task, consolidate the skill, and adapt serve as the substrate on which new learning algorithms are developed.",
+      },
+      {
+        label: "Edge and orbital compute",
+        text: "Low-power processing runs on glucose, amino acids, and salts, with no rare earth elements and a supply chain that can be sourced domestically.",
+      },
+    ],
+    programs: ["DARPA O-Circuit"],
+    points: ["Post-quantum security", "Grid resilience", "Algorithm development"],
+  },
+  {
     id: "defense",
+    group: "deeptech",
     title: "Defense",
     icon: ShieldCheck,
     tagline: "Human test systems for countermeasures that protect the warfighter",
@@ -160,6 +171,7 @@ const applications: Application[] = [
   },
   {
     id: "dual-use",
+    group: "deeptech",
     title: "Dual-Use",
     icon: Split,
     tagline: "One substrate, many mandates",
@@ -189,6 +201,11 @@ const applications: Application[] = [
   },
 ]
 
+const groups = [
+  { id: "therapeutic", label: "Therapeutic Development" },
+  { id: "deeptech", label: "Deep Tech / Dual-Use Applications" },
+] as const
+
 export function Applications() {
   const [active, setActive] = useState(0)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -203,6 +220,7 @@ export function Applications() {
   }
 
   const current = applications[active]
+  const accent = current.group === "deeptech" ? "text-deep" : "text-primary"
 
   return (
     <section id="applications" className="relative pb-24">
@@ -214,37 +232,65 @@ export function Applications() {
             aria-label="Deeptech application domains"
             aria-orientation="vertical"
             onKeyDown={onKeyDown}
-            className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+            className="flex min-w-0 flex-col gap-4 lg:gap-0"
           >
-            {applications.map((app, i) => {
-              const selected = i === active
+            {groups.map((group) => {
+              const deep = group.id === "deeptech"
               return (
-                <button
-                  key={app.id}
-                  ref={(el) => {
-                    tabRefs.current[i] = el
-                  }}
-                  role="tab"
-                  id={`tab-${app.id}`}
-                  aria-selected={selected}
-                  aria-controls={`panel-${app.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  className={`group flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
-                    selected
-                      ? "border-primary/50 bg-card text-foreground ring-glow"
-                      : "border-border bg-card/40 text-muted-foreground hover:border-primary/30 hover:text-foreground"
-                  }`}
-                >
-                  <app.icon
-                    className={`h-5 w-5 shrink-0 ${selected ? "text-primary" : "text-muted-foreground group-hover:text-primary"}`}
-                    strokeWidth={1.5}
-                    aria-hidden
-                  />
-                  <span className="whitespace-nowrap font-display text-sm font-semibold lg:whitespace-normal">
-                    {app.title}
-                  </span>
-                </button>
+                <div key={group.id} className={`min-w-0 ${deep ? "lg:mt-5 lg:border-t lg:border-border lg:pt-5" : ""}`}>
+                  <p
+                    role="presentation"
+                    className={`mb-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] ${deep ? "text-deep" : "text-primary"}`}
+                  >
+                    {group.label}
+                  </p>
+                  <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+                    {applications.map((app, i) => {
+                      if (app.group !== group.id) return null
+                      const selected = i === active
+                      return (
+                        <button
+                          key={app.id}
+                          ref={(el) => {
+                            tabRefs.current[i] = el
+                          }}
+                          role="tab"
+                          id={`tab-${app.id}`}
+                          aria-selected={selected}
+                          aria-controls={`panel-${app.id}`}
+                          tabIndex={selected ? 0 : -1}
+                          onClick={() => setActive(i)}
+                          className={`group flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors ${
+                            selected
+                              ? deep
+                                ? "border-deep/50 bg-card text-foreground ring-glow-deep"
+                                : "border-primary/50 bg-card text-foreground ring-glow"
+                              : deep
+                                ? "border-border bg-card/40 text-muted-foreground hover:border-deep/30 hover:text-foreground"
+                                : "border-border bg-card/40 text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                          }`}
+                        >
+                          <app.icon
+                            className={`h-5 w-5 shrink-0 ${
+                              selected
+                                ? deep
+                                  ? "text-deep"
+                                  : "text-primary"
+                                : deep
+                                  ? "text-muted-foreground group-hover:text-deep"
+                                  : "text-muted-foreground group-hover:text-primary"
+                            }`}
+                            strokeWidth={1.5}
+                            aria-hidden
+                          />
+                          <span className="whitespace-nowrap font-display text-sm font-semibold lg:whitespace-normal">
+                            {app.title}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
               )
             })}
           </div>
@@ -265,6 +311,7 @@ export function Applications() {
                   fill
                   sizes="(min-width: 1024px) 60vw, 100vw"
                   className="animate-rise object-cover"
+                  style={current.imagePosition ? { objectPosition: current.imagePosition } : undefined}
                 />
                 <div
                   aria-hidden
@@ -273,12 +320,12 @@ export function Applications() {
                     background: "linear-gradient(to top, oklch(0.2 0.025 248), oklch(0.2 0.025 248 / 5%) 55%)",
                   }}
                 />
-                <p className="absolute bottom-4 left-6 right-6 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+                <p className={`absolute bottom-4 left-6 right-6 font-mono text-xs uppercase tracking-[0.2em] ${accent}`}>
                   {current.tagline}
                 </p>
               </div>
             ) : (
-              <p className="border-b border-border px-6 py-5 font-mono text-xs uppercase tracking-[0.2em] text-primary md:px-8">
+              <p className={`border-b border-border px-6 py-5 font-mono text-xs uppercase tracking-[0.2em] ${accent} md:px-8`}>
                 {current.tagline}
               </p>
             )}
@@ -291,7 +338,7 @@ export function Applications() {
               {current.details ? (
                 <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                   {current.details.map((d) => (
-                    <div key={d.label} className="border-l border-primary/40 pl-4">
+                    <div key={d.label} className={`border-l pl-4 ${current.group === "deeptech" ? "border-deep/40" : "border-primary/40"}`}>
                       <dt className="font-display text-sm font-semibold text-foreground">{d.label}</dt>
                       <dd className="mt-1 text-sm leading-relaxed text-muted-foreground text-pretty">{d.text}</dd>
                     </div>
@@ -300,7 +347,7 @@ export function Applications() {
               ) : null}
               {current.programs ? (
                 <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-                  <span className="font-mono uppercase tracking-[0.2em] text-primary">Relevant programs</span>
+                  <span className={`font-mono uppercase tracking-[0.2em] ${accent}`}>Relevant programs</span>
                   <span className="ml-3">{current.programs.join(" · ")}</span>
                 </p>
               ) : null}

@@ -5,7 +5,7 @@ import { Applications } from "@/components/applications"
 export const metadata: Metadata = {
   title: "Applications · NEXI Corp",
   description:
-    "Nine deeptech domains built on one living neural substrate: longevity, personalized medicine, precision neurology, brain-computer interfacing, biocomputers, digital avatars, space, defense, and dual-use.",
+    "Nine deeptech domains built on one living neural substrate: precision neurology, personalized medicine, longevity, digital avatars, brain-computer interfacing, space, biocomputers, defense, and dual-use.",
   alternates: { canonical: '/applications' }
 }
 
