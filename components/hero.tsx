@@ -78,10 +78,10 @@ export function Hero() {
           </div>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+        <dl className="mt-16 grid grid-cols-2 font-stat gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
           {facts.map((s) => (
             <div key={s.k} className="bg-card px-5 py-5">
-              <dt className="font-display text-xl font-semibold text-foreground">
+              <dt className="text-lg font-semibold tracking-tight text-foreground">
                 {s.href ? (
                   <a
                     href={s.href}
@@ -95,7 +95,7 @@ export function Hero() {
                   s.k
                 )}
               </dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{s.v}</dd>
+              <dd className="mt-1 text-[0.8rem] font-light text-muted-foreground">{s.v}</dd>
             </div>
           ))}
         </dl>

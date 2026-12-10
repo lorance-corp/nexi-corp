@@ -8,6 +8,7 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --font-stat: var(--font-sora), var(--font-inter), sans-serif;
   --color-glow: var(--glow);
   --color-signal: var(--signal);
   --color-sidebar-ring: var(--sidebar-ring);
