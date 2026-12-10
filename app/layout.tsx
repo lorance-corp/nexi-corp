@@ -1,13 +1,12 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Sora, Space_Grotesk, Space_Mono } from 'next/font/google'
+import { Inter, Space_Grotesk, Space_Mono } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { EngageCta } from '@/components/engage-cta'
 import { SiteFooter } from '@/components/site-footer'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora' })
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
@@ -72,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${spaceGrotesk.variable} ${spaceMono.variable} bg-background`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable} bg-background`}
     >
       <body className="font-sans antialiased">
         <div className="min-h-screen bg-background">

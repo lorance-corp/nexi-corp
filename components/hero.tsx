@@ -2,13 +2,6 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
-const facts = [
-  { k: "9 domains", v: "One living substrate" },
-  { k: "Single-unit", v: "Functional resolution" },
-  { k: "Human iPSC", v: "Patient-derived lines" },
-  { k: "NEXI Biotech", v: "The flagship platform company", href: "https://www.nexibiotech.com" },
-]
-
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
@@ -77,28 +70,6 @@ export function Hero() {
             </div>
           </div>
         </div>
-
-        <dl className="mt-16 grid grid-cols-2 font-stat gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
-          {facts.map((s) => (
-            <div key={s.k} className="bg-card px-5 py-5">
-              <dt className="text-lg font-semibold tracking-tight text-foreground">
-                {s.href ? (
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-primary"
-                  >
-                    {s.k}
-                  </a>
-                ) : (
-                  s.k
-                )}
-              </dt>
-              <dd className="mt-1 text-[0.8rem] font-light text-muted-foreground">{s.v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )
