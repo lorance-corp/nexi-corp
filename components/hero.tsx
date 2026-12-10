@@ -17,7 +17,7 @@ export function Hero() {
         aria-hidden
         className="absolute left-1/2 top-0 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
         style={{
-          background: "radial-gradient(closest-side, oklch(0.5 0.14 200 / 55%), transparent)",
+          background: "radial-gradient(closest-side, oklch(0.5 0.1 217 / 55%), transparent)",
         }}
       />
 

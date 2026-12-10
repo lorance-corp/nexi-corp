@@ -9,7 +9,7 @@ export function Marketplace() {
       <div
         aria-hidden
         className="absolute left-1/2 top-0 h-[420px] w-[780px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, oklch(0.5 0.14 200 / 50%), transparent)" }}
+        style={{ background: "radial-gradient(closest-side, oklch(0.5 0.1 217 / 50%), transparent)" }}
       />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="max-w-2xl">
