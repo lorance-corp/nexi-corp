@@ -101,12 +101,13 @@ const applications: Application[] = [
     title: "Space",
     icon: Rocket,
     tagline: "Human circuit function in the deep-space environment",
+    image: "/images/space-gen.jpg",
     summary:
       "Human neural tissue has flown repeatedly and is analyzed only after it returns, so a 30-day mission yields a single functional data point. The substrate is built to record the same human circuits every day through an exposure, which shows how function changes while the exposure is happening and whether a countermeasure restores it, as a data stream that can be downlinked on missions where samples cannot come home.",
     details: [
       {
         label: "Space radiation",
-        text: "A single Mars mission carries about twice NASA's 600 mSv career limit. Connectivity, synchrony, and plasticity are read before, during, and after irradiation in the same tissue, with countermeasures screened alongside.",
+        text: "Crews cross the Van Allen belts and then face solar particle events (SPE) and galactic cosmic rays (GCR), and a single Mars mission carries about twice NASA's 600 mSv career limit. Connectivity, synchrony, and plasticity are read before, during, and after irradiation in the same tissue, with countermeasures screened alongside.",
       },
       {
         label: "Crew performance and resilience",

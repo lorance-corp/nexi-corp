@@ -29,9 +29,9 @@ export function Hero() {
               Deep neuro techbio
             </div>
 
-            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]">
-              The circuits that make us human,{" "}
-              <span className="text-primary text-glow">built to be measured.</span>
+            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-balance sm:text-5xl lg:text-[3rem]">
+              Building the Human Brain-on-a-Chip{" "}
+              <span className="block text-primary text-glow">to Deliver Category Defining Deep Tech Applications</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
@@ -59,10 +59,10 @@ export function Hero() {
           <div className="animate-rise [animation-delay:120ms]">
             <div className="relative overflow-hidden rounded-2xl border border-border ring-glow">
               <Image
-                src="/images/hero-brain-chip.jpg"
-                alt="A translucent human brain rising from a processor on a circuit board, joined to it by fine interconnects"
+                src="/images/hero-brain-processor.jpg"
+                alt="A translucent human brain seated on a processor, joined to it by fine interconnects"
                 width={1920}
-                height={1200}
+                height={1072}
                 priority
                 sizes="(min-width: 1024px) 46vw, 100vw"
                 className="h-full w-full object-cover"
