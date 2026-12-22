@@ -1,5 +1,7 @@
 "use server"
 
+import { checkBotId } from "botid/server"
+
 import { site } from "@/lib/site"
 import { syncContactToHubspot } from "@/lib/hubspot"
 
@@ -34,6 +36,17 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { status: "error", message: "Please enter a valid email address." }
+  }
+
+  const verification = await checkBotId().catch(() => {
+    console.error("Contact form BotID verification unavailable")
+    return null
+  })
+  if (!verification || verification.isBot !== false) {
+    return {
+      status: "error",
+      message: "We couldn’t verify your browser. Enable JavaScript and try again, or email " + site.email + ".",
+    }
   }
 
   const interestLabel = INTEREST_LABELS[interest] ?? interest ?? "General inquiry"
