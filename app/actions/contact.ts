@@ -5,10 +5,13 @@ import { site } from "@/lib/site"
 import { savedToCrm, syncContactToHubspot } from "@/lib/hubspot"
 import { verifyHuman } from "@/lib/human-check"
 import { DRY_RUN, DRY_RUN_NOTE } from "@/lib/delivery"
+import { keepValues, type FormValues } from "@/lib/form-values"
 
 export type ContactState = {
   status: "idle" | "success" | "error"
   message: string
+  /** Sent back with an error so the form can show the visitor's entries again. */
+  values?: FormValues
 }
 
 const INTEREST_LABELS: Record<string, string> = {
@@ -21,6 +24,13 @@ const INTEREST_LABELS: Record<string, string> = {
 }
 
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
+  const result = await handleContact(formData)
+  return result.status === "error" ? { ...result, values: keepValues(formData, CONTACT_FIELDS) } : result
+}
+
+const CONTACT_FIELDS = ["name", "email", "organization", "interest", "message"] as const
+
+async function handleContact(formData: FormData): Promise<ContactState> {
   const name = String(formData.get("name") ?? "").trim()
   const email = String(formData.get("email") ?? "").trim().toLowerCase()
   const organization = String(formData.get("organization") ?? "").trim()
