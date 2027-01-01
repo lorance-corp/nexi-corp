@@ -47,11 +47,15 @@ export function TurnstileField({
       const reset = () => {
         if (widget.current) window.turnstile?.reset(widget.current)
       }
+      // The full-width widget needs 300px. A phone-width form column is
+      // narrower than that, so it gets the compact widget, which is 150px wide.
+      const compact = box.current.clientWidth < 300
+      box.current.style.minHeight = compact ? "140px" : "65px"
       widget.current = window.turnstile.render(box.current, {
         sitekey: SITE_KEY,
         action,
         theme,
-        size: "flexible",
+        size: compact ? "compact" : "flexible",
         "expired-callback": reset,
         "timeout-callback": reset,
       })
