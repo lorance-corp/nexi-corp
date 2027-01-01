@@ -10,6 +10,14 @@ Template:
 - Open: what is unverified, blocked or waiting on Case.
 ```
 
+## 2027-01-01 - Claude - `claude/human-check`
+
+- Branched from `claude/forms-hardening`. Carries out the site owner's brief for human verification on every form.
+- `lib/human-check.ts`: one `verifyHuman()` call in front of the contact form's writes. Vercel BotID always, as `codex/contact-botid` set up, and Cloudflare Turnstile once the keys are set.
+- `lib/turnstile.ts` and `components/turnstile-field.tsx`: Turnstile stays off until its two keys are in Vercel. This repository is public, and neither key belongs in it.
+- `lib/delivery.ts`: preview deployments check a submission and then stop. Nothing is saved or emailed from a preview.
+- Open: not merged, waiting on Case's review of the preview. Turnstile needs a Cloudflare widget and its keys.
+
 ## 2027-01-01 - Claude - `claude/forms-hardening`
 
 - Branched from `codex/contact-botid` (Vercel BotID on the contact form, opened 2026-12-22), so this branch carries those four commits as well.

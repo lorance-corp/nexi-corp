@@ -4,6 +4,7 @@ import { useActionState } from "react"
 import { CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { sendContact, type ContactState } from "@/app/actions/contact"
+import { TurnstileField } from "@/components/turnstile-field"
 
 const initialState: ContactState = { status: "idle", message: "" }
 
@@ -94,6 +95,8 @@ export function ContactForm() {
           className={inputClass}
         />
       </div>
+
+      <TurnstileField action="contact" resetKey={state} />
 
       {state.status === "error" ? <p className="text-sm text-destructive">{state.message}</p> : null}
 

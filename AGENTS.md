@@ -48,11 +48,12 @@ These come from the site owner and apply to every line of copy, alt text and met
 Every form on these sites follows the same contract.
 
 - Fail closed. If a submission cannot be delivered (no CRM record and no notification email), show the visitor an error with an address to email. Never show a success message for a submission that went nowhere.
-- Check for bots on the server. Every handler calls `checkBotId()` (Vercel BotID, the `botid` package) before any write, and its route is listed in `initBotId({ protect })` on the client. Keep the hidden honeypot field as a second layer. Forms post with `fetch` or a server action, never a plain HTML form post.
+- Check for humans on the server. Every handler calls `verifyHuman()` from `lib/human-check.ts` before any write. It always runs Vercel BotID, whose browser half is `instrumentation-client.ts`. It also runs Cloudflare Turnstile once the site's keys are set (`lib/turnstile.ts`, with the widget in `components/turnstile-field.tsx`). Keep the hidden honeypot field as a third layer. Forms post with `fetch` or a server action, never a plain HTML form post.
+- Preview deployments do not deliver. After the checks, a handler stops when `DRY_RUN` from `lib/delivery.ts` is true and says so on screen, so forms can be tried on a preview link safely.
 - A public form must not change a CRM record someone has already worked on. Use the helper in `lib/hubspot.ts`: a new email creates a contact, and an existing contact only has its empty fields filled. Lead Status, lifecycle stage, names and company are never overwritten. Use `savedToCrm()` from the same file to decide whether a submission was delivered.
 - Standard HubSpot properties only. Do not write a custom property from a form handler, and do not create CRM properties, lists or settings without Case's approval.
 - One roster. Community and event signups from every site belong to one contact base, with the programs each person chose. Do not start a second list or a second signup backend.
-- Secrets live in Vercel environment variables (`HUBSPOT_ACCESS_TOKEN`, `RESEND_API_KEY`). Never put a key, token or access code in code, a commit, a log, this file or a chat. If a key is missing the form fails closed, and Case adds the key in Vercel.
+- Secrets live in Vercel environment variables (`HUBSPOT_ACCESS_TOKEN`, `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`). Never put a key, token or access code in code, a commit, a log, this file or a chat. If a key is missing the form fails closed, and Case adds the key in Vercel.
 - Keep personal data out of logs and URLs.
 - Events are on Luma. Link to the calendar, which stays current, and not to a single event: in-person events at https://luma.com/bioonthebay, virtual sessions at https://luma.com/flbioxchange.
 

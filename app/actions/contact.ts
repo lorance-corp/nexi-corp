@@ -1,9 +1,10 @@
 "use server"
 
-import { checkBotId } from "botid/server"
 
 import { site } from "@/lib/site"
 import { savedToCrm, syncContactToHubspot } from "@/lib/hubspot"
+import { verifyHuman } from "@/lib/human-check"
+import { DRY_RUN, DRY_RUN_NOTE } from "@/lib/delivery"
 
 export type ContactState = {
   status: "idle" | "success" | "error"
@@ -38,16 +39,15 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     return { status: "error", message: "Please enter a valid email address." }
   }
 
-  const verification = await checkBotId().catch(() => {
-    console.error("Contact form BotID verification unavailable")
-    return null
+  // Human check before anything is saved or sent. See lib/human-check.ts.
+  const human = await verifyHuman({
+    action: "contact",
+    token: formData.get("cf-turnstile-response"),
+    help: `Or email ${site.email}.`,
   })
-  if (!verification || verification.isBot !== false) {
-    return {
-      status: "error",
-      message: "We couldn’t verify your browser. Enable JavaScript and try again, or email " + site.email + ".",
-    }
-  }
+  if (!human.ok) return { status: "error", message: human.message }
+
+  if (DRY_RUN) return { status: "success", message: DRY_RUN_NOTE }
 
   const interestLabel = INTEREST_LABELS[interest] ?? interest ?? "General inquiry"
 
