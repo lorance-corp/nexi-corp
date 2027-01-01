@@ -52,6 +52,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const interestLabel = INTEREST_LABELS[interest] ?? interest ?? "General inquiry"
 
   // Email notification via Resend (no-op until RESEND_API_KEY is set).
+  let emailed = false
   if (process.env.RESEND_API_KEY) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
@@ -79,7 +80,9 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
             .join("\n"),
         }),
       })
-      if (!res.ok) {
+      if (res.ok) {
+        emailed = true
+      } else {
         console.log("[nexi] Resend send failed:", res.status, await res.text().catch(() => ""))
       }
     } catch (err) {
@@ -89,7 +92,8 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     console.log("[nexi] RESEND_API_KEY not set; inquiry not emailed.")
   }
 
-  await syncContactToHubspot({
+  // Existing contacts keep the Lead Status they already have; see lib/hubspot.ts.
+  const saved = await syncContactToHubspot({
     email,
     fullName: name,
     company: organization || undefined,
@@ -97,6 +101,17 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       ["Source: NEXI Corp website", `Interest: ${interestLabel}`, message].filter(Boolean).join(" — ") || undefined,
     extra: { hs_lead_status: "NEW" },
   })
+
+  // Fail closed: an inquiry that reached neither the inbox nor the CRM is not
+  // "received", so the visitor is told to email instead of being thanked.
+  const inCrm = saved.status === "created" || saved.status === "updated" || saved.status === "unchanged"
+  if (!emailed && !inCrm) {
+    console.error("[nexi] Inquiry not delivered: no notification email was sent and no CRM record was written.")
+    return {
+      status: "error",
+      message: `This form is not connected right now. Please email ${site.email} and we will reply directly.`,
+    }
+  }
 
   return {
     status: "success",
