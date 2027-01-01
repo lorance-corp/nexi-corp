@@ -25,7 +25,16 @@ declare global {
  * that the server checks. A token can be used once, so pass the form's state
  * as `resetKey` to get a fresh one after a failed submit.
  */
-export function TurnstileField({ action, resetKey }: { action: string; resetKey?: unknown }) {
+export function TurnstileField({
+  action,
+  resetKey,
+  theme = "dark",
+}: {
+  action: string
+  resetKey?: unknown
+  /** Match the band the form sits on. "auto" would follow the visitor's device, which these sites do not. */
+  theme?: "dark" | "light"
+}) {
   const box = useRef<HTMLDivElement>(null)
   const widget = useRef<string | null>(null)
 
@@ -41,7 +50,7 @@ export function TurnstileField({ action, resetKey }: { action: string; resetKey?
       widget.current = window.turnstile.render(box.current, {
         sitekey: SITE_KEY,
         action,
-        theme: "auto",
+        theme,
         size: "flexible",
         "expired-callback": reset,
         "timeout-callback": reset,
@@ -62,7 +71,7 @@ export function TurnstileField({ action, resetKey }: { action: string; resetKey?
         widget.current = null
       }
     }
-  }, [action])
+  }, [action, theme])
 
   useEffect(() => {
     if (widget.current) window.turnstile?.reset(widget.current)
