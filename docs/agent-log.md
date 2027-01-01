@@ -16,7 +16,10 @@ Template:
 - `lib/human-check.ts`: one `verifyHuman()` call in front of the contact form's writes. Vercel BotID always, as `codex/contact-botid` set up, and Cloudflare Turnstile once the keys are set.
 - `lib/turnstile.ts` and `components/turnstile-field.tsx`: Turnstile stays off until its two keys are in Vercel. This repository is public, and neither key belongs in it.
 - `lib/delivery.ts`: preview deployments check a submission and then stop. Nothing is saved or emailed from a preview.
-- Open: not merged, waiting on Case's review of the preview. Turnstile needs a Cloudflare widget and its keys.
+- `lib/form-values.ts`: the contact form keeps what the visitor typed when a submit fails. Before this, any error cleared the form.
+- The widget uses the dark theme this site always shows.
+- Open: not merged, waiting on Case's review of the preview. Turnstile needs a Cloudflare widget and its keys in Vercel for Production.
+- Open: Cloudflare's public test keys are set in Vercel for previews of this branch only, so the widget can be tried. They can be deleted once this branch is merged.
 
 ## 2027-01-01 - Claude - `claude/forms-hardening`
 
