@@ -3,7 +3,7 @@
 import { checkBotId } from "botid/server"
 
 import { site } from "@/lib/site"
-import { syncContactToHubspot } from "@/lib/hubspot"
+import { savedToCrm, syncContactToHubspot } from "@/lib/hubspot"
 
 export type ContactState = {
   status: "idle" | "success" | "error"
@@ -104,8 +104,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
 
   // Fail closed: an inquiry that reached neither the inbox nor the CRM is not
   // "received", so the visitor is told to email instead of being thanked.
-  const inCrm = saved.status === "created" || saved.status === "updated" || saved.status === "unchanged"
-  if (!emailed && !inCrm) {
+  if (!emailed && !savedToCrm(saved)) {
     console.error("[nexi] Inquiry not delivered: no notification email was sent and no CRM record was written.")
     return {
       status: "error",
