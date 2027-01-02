@@ -72,7 +72,7 @@
   --input: oklch(0.72 0.1 200 / 22%);
   --ring: oklch(0.82 0.14 200);
   --glow: oklch(0.86 0.15 200);
-  --deep: oklch(0.76 0.14 335);
+  --deep: oklch(0.68 0.19 27);
   --signal: oklch(0.8 0.11 45);
   --chart-1: oklch(0.82 0.14 200);
   --chart-2: oklch(0.7 0.12 220);
@@ -96,7 +96,10 @@
    visitor whose OS was set to dark mode.
    The accent is the NEXI teal, the same value nexibiotech.com uses. The site
    owner ruled on 2027-01-01 that it stays, after a lighter blue tuned to an
-   earlier hero picture replaced it for a few weeks. Do not retune it to a picture. */
+   earlier hero picture replaced it for a few weeks. Do not retune it to a picture.
+   The second accent, --deep, marks the Deep Tech and Dual-Use domains on the
+   Applications page. It is an infrared red, so the palette runs from the cool
+   teal to the far red end. */
 
 @layer base {
   * {
@@ -119,8 +122,8 @@
   }
   .ring-glow-deep {
     box-shadow:
-      0 0 0 1px oklch(0.76 0.14 335 / 25%),
-      0 0 40px -8px oklch(0.8 0.15 335 / 35%);
+      0 0 0 1px oklch(0.68 0.19 27 / 30%),
+      0 0 40px -8px oklch(0.7 0.19 27 / 35%);
   }
   .ring-glow {
     box-shadow:
