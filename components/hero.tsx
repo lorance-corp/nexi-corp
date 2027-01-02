@@ -1,13 +1,18 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Backdrop } from "@/components/backdrop"
 
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <Backdrop src="/images/hero-brain-processor.jpg" />
+      {/* No picture on the front page, by the site owner's ruling of 2027-01-01. The grid and the glow are the ones this hero had before. */}
+      <div aria-hidden className="absolute inset-0 bg-grid opacity-60" />
+      <div
+        aria-hidden
+        className="absolute left-1/2 top-0 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, oklch(0.5 0.14 200 / 55%), transparent)" }}
+      />
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-24 pt-36 md:pb-36 md:pt-48">
+      <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-36 md:pb-28 md:pt-44">
         <div className="max-w-2xl animate-rise">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
