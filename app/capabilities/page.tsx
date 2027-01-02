@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 export default function CapabilitiesPage() {
   return (
     <>
-      <PageHero eyebrow="Platform capabilities" title="The nexus of mind and machine.">
+      <PageHero
+        eyebrow="Platform capabilities"
+        title="The nexus of mind and machine."
+        image="/images/capabilities-gen.png"
+      >
         <p>
           A vertically integrated stack that runs from living neural tissue through to deployable systems,
           engineered as one coherent platform so that a result measured at the electrode survives every step
