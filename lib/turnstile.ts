@@ -4,11 +4,10 @@
  * Off until this site's keys are set in Vercel:
  *  - NEXT_PUBLIC_TURNSTILE_SITE_KEY shows the widget in the forms.
  *  - TURNSTILE_SECRET_KEY makes the server require and verify its token.
- *  - TURNSTILE_HOSTNAMES (optional, comma-separated) limits which sites a
- *    token may come from. A name covers its subdomains, so "example.com" also
- *    allows "www.example.com". Cloudflare already limits the widget to the
- *    hostnames listed on it, so this is a second check. Leave it unset with
- *    Cloudflare's test keys, whose reply always names "example.com".
+ *  - TURNSTILE_HOSTNAMES (optional, comma-separated) overrides which sites a
+ *    token may come from. Production checks this site's own name without it.
+ *    Previews skip the check, because Cloudflare's test keys always answer
+ *    with "example.com".
  * Set the site key first and the secret second, or forms reject everyone.
  */
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
@@ -24,6 +23,8 @@ export type TurnstileOptions = {
   action?: string
   /** Hostnames a token may come from. A name covers its subdomains. Empty means any. */
   hostnames?: string[]
+  /** Refuse a reply that leaves out the action or the hostname. On in production. */
+  strict?: boolean
   remoteIp?: string
   fetchImpl?: typeof fetch
 }
@@ -63,9 +64,13 @@ export async function verifyTurnstile(token: unknown, opts: TurnstileOptions): P
   }
 
   if (!reply.success) return { ok: false, reason: "rejected", codes: reply["error-codes"] ?? [] }
-  if (opts.action && reply.action && reply.action !== opts.action) return { ok: false, reason: "wrong-site" }
-  if (opts.hostnames?.length && reply.hostname && !hostAllowed(reply.hostname, opts.hostnames)) {
-    return { ok: false, reason: "wrong-site" }
+  if (opts.action) {
+    if (!reply.action ? opts.strict : reply.action !== opts.action) return { ok: false, reason: "wrong-site" }
+  }
+  if (opts.hostnames?.length) {
+    if (!reply.hostname ? opts.strict : !hostAllowed(reply.hostname, opts.hostnames)) {
+      return { ok: false, reason: "wrong-site" }
+    }
   }
   return { ok: true }
 }

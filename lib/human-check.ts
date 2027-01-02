@@ -2,6 +2,9 @@ import { headers } from "next/headers"
 import { checkBotId } from "botid/server"
 import { verifyTurnstile } from "@/lib/turnstile"
 
+/** A token must come from this site. A name covers its subdomains. */
+const SITE_HOSTS = ["nexi-corp.com"]
+
 /**
  * One check that every form handler runs before it saves or sends anything.
  *
@@ -23,6 +26,8 @@ type Options = {
   botId?: boolean
   /** Pass false for a form that shows no Turnstile widget. */
   turnstile?: boolean
+  /** The sites a token may come from, when the form sits on another site. */
+  hostnames?: string[]
   /** Where a blocked visitor can turn. Shown after the error. */
   help?: string
 }
@@ -47,7 +52,8 @@ export async function verifyHuman(opts: Options): Promise<HumanCheck> {
   const secret = process.env.TURNSTILE_SECRET_KEY
   if (!secret || opts.turnstile === false) return { ok: true }
 
-  const hostnames = (process.env.TURNSTILE_HOSTNAMES ?? "")
+  const live = process.env.VERCEL_ENV === "production"
+  const configured = (process.env.TURNSTILE_HOSTNAMES ?? "")
     .split(",")
     .map((h) => h.trim())
     .filter(Boolean)
@@ -55,7 +61,8 @@ export async function verifyHuman(opts: Options): Promise<HumanCheck> {
   const result = await verifyTurnstile(opts.token, {
     secret,
     action: opts.action,
-    hostnames,
+    hostnames: configured.length ? configured : live ? (opts.hostnames ?? SITE_HOSTS) : [],
+    strict: live,
     remoteIp: await clientIp(),
   })
   if (result.ok) return { ok: true }

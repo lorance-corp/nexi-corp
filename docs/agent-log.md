@@ -10,6 +10,11 @@ Template:
 - Open: what is unverified, blocked or waiting on Case.
 ```
 
+## 2027-01-01 - Claude - `claude/human-check` (addition)
+
+- Turnstile in production now also requires the token to name this form and this site.
+- Open: not merged. The site's CRM and email keys are not set in Vercel, so the form shows an error until they are.
+
 ## 2027-01-01 - Claude - `claude/human-check`
 
 - Branched from `claude/forms-hardening`. Carries out the site owner's brief for human verification on every form.
