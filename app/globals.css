@@ -53,23 +53,23 @@
 
 :root {
   color-scheme: dark;
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.95 0.01 220);
-  --card: oklch(0.2 0.025 248);
-  --card-foreground: oklch(0.95 0.01 220);
-  --popover: oklch(0.19 0.025 248);
-  --popover-foreground: oklch(0.95 0.01 220);
+  --background: oklch(0.16 0.018 220);
+  --foreground: oklch(0.97 0.005 220);
+  --card: oklch(0.2 0.02 220);
+  --card-foreground: oklch(0.97 0.005 220);
+  --popover: oklch(0.2 0.02 220);
+  --popover-foreground: oklch(0.97 0.005 220);
   --primary: oklch(0.82 0.14 200);
-  --primary-foreground: oklch(0.16 0.03 250);
-  --secondary: oklch(0.26 0.025 248);
-  --secondary-foreground: oklch(0.95 0.01 220);
-  --muted: oklch(0.24 0.02 248);
-  --muted-foreground: oklch(0.68 0.03 220);
-  --accent: oklch(0.3 0.04 210);
-  --accent-foreground: oklch(0.95 0.01 220);
-  --destructive: oklch(0.62 0.2 25);
-  --border: oklch(0.72 0.1 200 / 18%);
-  --input: oklch(0.72 0.1 200 / 22%);
+  --primary-foreground: oklch(0.16 0.03 220);
+  --secondary: oklch(0.26 0.02 220);
+  --secondary-foreground: oklch(0.97 0.005 220);
+  --muted: oklch(0.24 0.02 220);
+  --muted-foreground: oklch(0.68 0.02 210);
+  --accent: oklch(0.26 0.03 220);
+  --accent-foreground: oklch(0.97 0.005 220);
+  --destructive: oklch(0.62 0.22 25);
+  --border: oklch(0.4 0.02 220 / 25%);
+  --input: oklch(1 0 0 / 12%);
   --ring: oklch(0.82 0.14 200);
   --glow: oklch(0.86 0.15 200);
   --deep: oklch(0.76 0.14 335);
@@ -80,13 +80,13 @@
   --chart-4: oklch(0.8 0.11 45);
   --chart-5: oklch(0.5 0.08 210);
   --radius: 0.5rem;
-  --sidebar: oklch(0.19 0.025 248);
-  --sidebar-foreground: oklch(0.95 0.01 220);
+  --sidebar: oklch(0.2 0.02 220);
+  --sidebar-foreground: oklch(0.97 0.005 220);
   --sidebar-primary: oklch(0.82 0.14 200);
-  --sidebar-primary-foreground: oklch(0.16 0.03 250);
-  --sidebar-accent: oklch(0.3 0.04 210);
-  --sidebar-accent-foreground: oklch(0.95 0.01 220);
-  --sidebar-border: oklch(0.72 0.1 200 / 18%);
+  --sidebar-primary-foreground: oklch(0.16 0.03 220);
+  --sidebar-accent: oklch(0.26 0.03 220);
+  --sidebar-accent-foreground: oklch(0.97 0.005 220);
+  --sidebar-border: oklch(0.4 0.02 220 / 25%);
   --sidebar-ring: oklch(0.82 0.14 200);
 }
 
@@ -94,9 +94,10 @@
    so there is no second theme to switch to: the shadcn-default neutral overrides
    that used to live here silently replaced every teal accent with grey for any
    visitor whose OS was set to dark mode.
-   The accent is the NEXI teal, the same value nexibiotech.com uses. The site
-   owner ruled on 2027-01-01 that it stays, after a lighter blue tuned to an
-   earlier hero picture replaced it for a few weeks. Do not retune it to a picture. */
+   The page colors are the ones nexibiotech.com uses: background, surfaces,
+   text, borders and the NEXI teal. The site owner ruled on 2027-01-01 that the
+   two sites match, after a lighter blue tuned to an earlier hero picture had
+   replaced the teal for a few weeks. Do not retune them to a picture. */
 
 @layer base {
   * {

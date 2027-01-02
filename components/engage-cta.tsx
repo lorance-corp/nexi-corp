@@ -28,7 +28,7 @@ export function EngageCta() {
         aria-hidden
         className="absolute left-1/2 top-0 h-[380px] w-[760px] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
         style={{
-          background: "radial-gradient(closest-side, oklch(0.42 0.1 252 / 42%), transparent)",
+          background: "radial-gradient(closest-side, oklch(0.42 0.09 210 / 42%), transparent)",
         }}
       />
       <div className="relative mx-auto max-w-4xl px-5 py-24 text-center">

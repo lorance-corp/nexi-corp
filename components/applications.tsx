@@ -317,7 +317,7 @@ export function Applications() {
                   aria-hidden
                   className="absolute inset-0"
                   style={{
-                    background: "linear-gradient(to top, oklch(0.2 0.025 248), oklch(0.2 0.025 248 / 5%) 55%)",
+                    background: "linear-gradient(to top, oklch(0.2 0.02 220), oklch(0.2 0.02 220 / 5%) 55%)",
                   }}
                 />
                 <p className={`absolute bottom-4 left-6 right-6 font-mono text-xs uppercase tracking-[0.2em] ${accent}`}>

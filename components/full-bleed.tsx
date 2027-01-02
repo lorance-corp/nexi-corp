@@ -46,19 +46,19 @@ export function FullBleed({
             legible over the artwork. */}
         <div
           className="absolute inset-0 md:hidden"
-          style={{ background: "oklch(0.16 0.02 250 / 80%)" }}
+          style={{ background: "oklch(0.16 0.018 220 / 80%)" }}
         />
         <div
           className="absolute inset-0 hidden md:block"
           style={{
-            background: `linear-gradient(${toward}, oklch(0.16 0.02 250 / 97%) 0%, oklch(0.16 0.02 250 / 90%) 44%, oklch(0.16 0.02 250 / 62%) 74%, oklch(0.16 0.02 250 / 46%) 100%)`,
+            background: `linear-gradient(${toward}, oklch(0.16 0.018 220 / 97%) 0%, oklch(0.16 0.018 220 / 90%) 44%, oklch(0.16 0.018 220 / 62%) 74%, oklch(0.16 0.018 220 / 46%) 100%)`,
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, oklch(0.16 0.02 250 / 72%), oklch(0.16 0.02 250 / 25%) 34%, oklch(0.16 0.02 250 / 25%) 66%, oklch(0.16 0.02 250 / 72%))",
+              "linear-gradient(to bottom, oklch(0.16 0.018 220 / 72%), oklch(0.16 0.018 220 / 25%) 34%, oklch(0.16 0.018 220 / 25%) 66%, oklch(0.16 0.018 220 / 72%))",
           }}
         />
       </div>
