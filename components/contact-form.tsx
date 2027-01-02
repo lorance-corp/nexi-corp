@@ -4,6 +4,7 @@ import { useActionState } from "react"
 import { CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { sendContact, type ContactState } from "@/app/actions/contact"
+import { TurnstileField } from "@/components/turnstile-field"
 
 const initialState: ContactState = { status: "idle", message: "" }
 
@@ -12,6 +13,9 @@ const inputClass =
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContact, initialState)
+  // After an error the action hands back what the visitor typed. A changed
+  // default only reaches a <select> when it is rebuilt, hence the key below.
+  const kept = state.values
 
   if (state.status === "success") {
     return (
@@ -36,7 +40,15 @@ export function ContactForm() {
           <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-foreground">
             Name <span className="text-primary">*</span>
           </label>
-          <input id="name" name="name" required autoComplete="name" placeholder="Your name" className={inputClass} />
+          <input
+            id="name"
+            name="name"
+            required
+            autoComplete="name"
+            defaultValue={kept?.name ?? ""}
+            placeholder="Your name"
+            className={inputClass}
+          />
         </div>
         <div>
           <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-foreground">
@@ -48,6 +60,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
+            defaultValue={kept?.email ?? ""}
             placeholder="you@yourcompany.com"
             className={inputClass}
           />
@@ -63,6 +76,7 @@ export function ContactForm() {
             id="organization"
             name="organization"
             autoComplete="organization"
+            defaultValue={kept?.organization ?? ""}
             placeholder="Company or institution"
             className={inputClass}
           />
@@ -71,7 +85,13 @@ export function ContactForm() {
           <label htmlFor="interest" className="mb-1.5 block text-sm font-medium text-foreground">
             I'm reaching out about…
           </label>
-          <select id="interest" name="interest" defaultValue="general" className={inputClass}>
+          <select
+            key={`interest-${kept?.interest ?? ""}`}
+            id="interest"
+            name="interest"
+            defaultValue={kept?.interest ?? "general"}
+            className={inputClass}
+          >
             <option value="sponsor-study">I need studies run (sponsor / biotech)</option>
             <option value="provider-dealflow">I provide services and want deal flow</option>
             <option value="consulting">Joining the consulting network</option>
@@ -90,10 +110,13 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={5}
+          defaultValue={kept?.message ?? ""}
           placeholder="A sentence or two about your program, your capabilities, or what you're hoping to do with NEXI."
           className={inputClass}
         />
       </div>
+
+      <TurnstileField action="contact" resetKey={state} />
 
       {state.status === "error" ? <p className="text-sm text-destructive">{state.message}</p> : null}
 
